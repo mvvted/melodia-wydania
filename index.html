@@ -272,7 +272,7 @@
         </button>
         <div class="dl-list" id="dl-list" role="menu" hidden>
           <a role="menuitem" id="dl-win" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.12.0/Melodia_0.12.0_x64-setup.exe"><svg><use href="#i-windows"/></svg><span><b>Windows</b><small>10 i 11 · 27 MB</small></span></a>
-          <a role="menuitem" id="dl-mac" href=""><svg><use href="#i-apple"/></svg><span><b>macOS</b><small>11 lub nowszy · </small></span></a>
+          <a role="menuitem" id="dl-mac" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.12.0/Melodia_0.12.0_universal.dmg"><svg><use href="#i-apple"/></svg><span><b>macOS</b><small>11 lub nowszy · 60 MB</small></span></a>
         </div>
       </div>
     </nav>
@@ -395,7 +395,8 @@
               <li><strong>Discord:</strong> gdy Discord jest włączony, znajomi widzą, czego słuchasz, i przyciski „Odtwórz w Melodii” oraz „Słuchaj razem”. Wyłączysz to w Ustawieniach → Discord.</li>
               <li><strong>Słuchaj razem:</strong> inne osoby z kontem mogą słuchać razem z Tobą tylko wtedy, gdy masz włączone „Pozwól słuchać ze mną razem” (Ustawienia).</li>
               <li><strong>Gdy jesteś zalogowany</strong>, inne włączone Melodie wiedzą, że jesteś online (login, system i wersja). Listę pokazuje tylko panel właściciela. Tytuł i miejsce w utworze są udostępniane tylko przy włączonym „Pozwól słuchać ze mną razem” – dzięki temu działa „Słuchaj razem”.</li>
-              <li>Konto to login i hasło, bez e-maila. Na serwerze są: Twój login, playlisty (także wspólne, do których należysz), polubione utwory, ustawienie zaproszeń do playlist i – jeśli ją wypełnisz – ankieta.</li>
+              <li><strong>Statystyki słuchania:</strong> gdy jesteś zalogowany, Melodia zapisuje, jakich utworów słuchasz i jak długo (od 30 sekund). Podsumowanie – np. ile słuchasz i ulubiony wykonawca – widzi tylko właściciel Melodii. Usunięcie konta usuwa też te dane.</li>
+              <li>Konto to login i hasło, bez e-maila. Na serwerze są: Twój login, playlisty (także wspólne, do których należysz), polubione utwory, historia odsłuchań do statystyk, ustawienie zaproszeń do playlist i – jeśli ją wypełnisz – ankieta.</li>
             </ul>
           </details>
           <details>
@@ -463,7 +464,7 @@
     // Pliki do pobrania (wstawiane przy każdym wydaniu przez scripts/publish-site.mjs).
     const files = {
       windows: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.12.0/Melodia_0.12.0_x64-setup.exe', size: '27 MB', label: 'Pobierz dla Windows', short: 'Windows' },
-      mac: { url: '', size: '', label: 'Pobierz dla Maca', short: 'macOS' },
+      mac: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.12.0/Melodia_0.12.0_universal.dmg', size: '60 MB', label: 'Pobierz dla Maca', short: 'macOS' },
     };
     const isMac = /Mac/i.test(platform) && !touchMac && !/iPhone|iPad/.test(ua);
     const main = isMac ? 'mac' : 'windows';
