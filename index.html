@@ -6,6 +6,8 @@
   <title>Melodia – pobierz</title>
   <meta name="description" content="Melodia – darmowy odtwarzacz muzyki bez reklam: teledysk i tekst na żywo, wspólne playlisty, słuchanie razem. Pobierz na Windows i macOS." />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <!-- Animacje wjazdu tylko, gdy działa skrypt – bez niego treść jest od razu widoczna. -->
+  <script>document.documentElement.classList.add('js');</script>
   <!-- Karta przy wklejeniu linku (Discord, Messenger, WhatsApp). Wersja w adresie obrazka odświeża kartę po wydaniu. -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Melodia" />
@@ -28,6 +30,9 @@
       --muted: #a3a3b2;
       --accent: #8b6cff;
       --accent-2: #ff5c9a;
+      /* przyciski z białym napisem: ciemniejsze odcienie, kontrast ≥ 4,5:1 */
+      --btn-a: #6d4ff0;
+      --btn-b: #c8346f;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
@@ -54,8 +59,21 @@
     header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: rgba(12,12,16,.6); border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }
     header.top.scrolled { border-bottom-color: var(--border); background: rgba(12,12,16,.82); }
     nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-    nav .cta { text-decoration: none; font-weight: 650; font-size: 14px; color: #fff; padding: 8px 16px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    nav .cta { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; text-decoration: none; font-weight: 650; font-size: 14px; color: #fff; padding: 8px 14px 8px 16px; border-radius: 999px; background: linear-gradient(90deg, var(--btn-a), var(--btn-b)); }
     nav .cta:hover { filter: brightness(1.08); }
+    nav .cta .chev { width: 16px; height: 16px; transition: transform .2s; }
+    nav .cta[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .dl-menu { position: relative; }
+    .dl-list { position: absolute; right: 0; top: calc(100% + 10px); min-width: 230px; padding: 6px; border-radius: 14px; background: rgba(29,29,37,.96); border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.5); backdrop-filter: blur(14px); transform-origin: top right; animation: pop .18s ease-out; }
+    .dl-list[hidden] { display: none; }
+    .dl-list a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; }
+    .dl-list a:hover, .dl-list a:focus-visible { background: rgba(139,108,255,.16); }
+    .dl-list svg { width: 20px; height: 20px; flex: none; }
+    .dl-list span { display: grid; }
+    .dl-list b { font-size: 15px; }
+    .dl-list small { color: var(--muted); font-size: 12px; }
+    .dl-list a[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+    @keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
     html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
     .brand img { width: 34px; height: 34px; }
@@ -77,7 +95,7 @@
     }
     .btn svg { width: 22px; height: 22px; flex: none; }
     .btn.primary {
-      color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff; background: linear-gradient(90deg, var(--btn-a), var(--btn-b));
       box-shadow: 0 12px 34px rgba(139,108,255,.38);
     }
     .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(139,108,255,.5); }
@@ -86,6 +104,11 @@
     .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
     .btn small { font-weight: 500; opacity: .85; }
     .meta { color: var(--muted); font-size: 14px; }
+    .mobile-note { max-width: 420px; padding: 16px 18px; border-radius: 16px; background: var(--surface); border: 1px solid rgba(139,108,255,.4); color: var(--muted); font-size: 15px; display: grid; gap: 6px; justify-items: center; text-align: center; }
+    .mobile-note[hidden] { display: none; }
+    .btn[hidden], .others[hidden] { display: none; }
+    .mobile-note b { color: var(--text); }
+    .mobile-note .btn { margin-top: 6px; font: inherit; font-weight: 650; }
     .others { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
     section { padding: 88px 0; }
@@ -116,6 +139,7 @@
     .steps ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
     .steps li { margin: 6px 0; }
     .steps strong { color: var(--text); }
+    .os-note { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
     .steps .card h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 
     .news { max-width: 720px; margin: 0 auto; }
@@ -171,18 +195,18 @@
       animation: sweep 4.5s ease-in-out 1.2s infinite;
     }
     @keyframes sweep { 0%, 60% { transform: translateX(-120%) skewX(-20deg); } 85%, 100% { transform: translateX(120%) skewX(-20deg); } }
-    .btn.primary { background-size: 160% auto; transition: transform .2s ease, box-shadow .2s ease, background-position .5s ease; }
+    .btn.primary { border: 0; background-origin: border-box; background-repeat: no-repeat; background-size: 160% 100%; transition: transform .2s ease, box-shadow .2s ease, background-position .5s ease; }
     .btn.primary:hover { background-position: right center; }
     .btn:active { transform: scale(.97); }
 
     /* elementy wjeżdżają przy przewijaniu */
-    [data-reveal], [data-stagger] > * { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-    [data-reveal].in, [data-stagger] > .in { opacity: 1; transform: none; }
+    .js [data-reveal], .js [data-stagger] > * { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .js [data-reveal].in, .js [data-stagger] > .in { opacity: 1; transform: none; }
 
     /* duży zrzut „kładzie się” płasko przy wjeździe, zrzuty reagują na kursor */
     .shots .big { perspective: 1400px; }
-    .shots .big img { transform: rotateX(12deg) scale(.96); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
-    .shots .big.in img { transform: none; }
+    .js .shots .big img { transform: rotateX(12deg) scale(.96); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+    .js .shots .big.in img { transform: none; }
     .shots img { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
     .shots .pair img:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 30px 70px rgba(139,108,255,.3); }
 
@@ -204,7 +228,7 @@
     /* kto woli bez ruchu (ustawienie systemu) – bez animacji */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      [data-reveal], [data-stagger] > *, .shots .big img { opacity: 1; transform: none; }
+      .js [data-reveal], .js [data-stagger] > *, .js .shots .big img { opacity: 1; transform: none; }
     }
 
     @media (max-width: 560px) {
@@ -242,7 +266,15 @@
         <a href="#pytania">Pytania</a>
         <a href="#nowosci">Co nowego</a>
       </div>
-      <a class="cta" href="#">Pobierz</a>
+      <div class="dl-menu">
+        <button type="button" class="cta" id="dl-toggle" aria-haspopup="true" aria-expanded="false">
+          Pobierz <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dl-list" id="dl-list" role="menu" hidden>
+          <a role="menuitem" id="dl-win" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_x64-setup.exe"><svg><use href="#i-windows"/></svg><span><b>Windows</b><small>10 i 11 · 27 MB</small></span></a>
+          <a role="menuitem" id="dl-mac" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_universal.dmg"><svg><use href="#i-apple"/></svg><span><b>macOS</b><small>11 lub nowszy · 60 MB</small></span></a>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -258,6 +290,11 @@
         <a id="primary" class="btn primary" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_x64-setup.exe">
           <span id="primary-label">Pobierz dla Windows</span>
         </a>
+        <div class="mobile-note" id="mobile-note" hidden>
+          <b>Melodia działa na komputerze z Windows lub macOS.</b>
+          Otwórz tę stronę na komputerze i pobierz ją stamtąd.
+          <button type="button" class="btn secondary" id="share-link">Wyślij sobie link</button>
+        </div>
         <div class="meta" id="primary-meta">Wersja 0.11.1 · 12 grudnia 2026</div>
         <div class="others" id="others"></div>
       </div>
@@ -316,15 +353,17 @@
             <ol>
               <li>Pobierz instalator i uruchom go.</li>
               <li>Jeśli pojawi się „System Windows ochronił komputer”, kliknij <strong>Więcej informacji → Uruchom mimo to</strong>. <a href="#pytania">Dlaczego?</a></li>
-              <li>Gotowe – Melodia sama się aktualizuje.</li>
+              <li>Gotowe. O nowej wersji Melodia powie sama – wystarczy kliknąć <strong>Zainstaluj teraz</strong>.</li>
             </ol>
           </div>
           <div class="card">
             <h3><span class="os"><svg><use href="#i-apple"/></svg></span>macOS 11 lub nowszy</h3>
+            <p class="os-note">Macy z procesorem Intel i Apple M.</p>
             <ol>
-              <li>Pobierz plik <strong>.dmg</strong> i przeciągnij Melodię do <strong>Programów</strong>.</li>
-              <li>Przy pierwszym uruchomieniu wejdź w <strong>Ustawienia systemowe → Prywatność i ochrona</strong> i kliknij <strong>Otwórz mimo to</strong>.</li>
-              <li>Działa na Macach z procesorem Intel i Apple M.</li>
+              <li>Pobierz plik <strong>.dmg</strong>, otwórz go i przeciągnij Melodię do <strong>Programów</strong>.</li>
+              <li>Uruchom Melodię – macOS ją zablokuje. Zamknij to okienko.</li>
+              <li>Wejdź w <strong>Ustawienia systemowe → Prywatność i ochrona</strong>, przewiń w dół i kliknij <strong>Otwórz mimo to</strong> przy Melodii. Na macOS 11–12: <strong>Preferencje systemowe → Ochrona i prywatność</strong>.</li>
+              <li>Potwierdź hasłem. To trzeba zrobić tylko raz.</li>
             </ol>
           </div>
         </div>
@@ -339,7 +378,7 @@
         <div class="faq" data-stagger>
           <details>
             <summary>Dlaczego Windows albo Mac ostrzega przed instalacją?</summary>
-            <p>To ostrzeżenie o <strong>nieznanym wydawcy</strong>, a nie wykryty wirus. Melodia nie ma płatnego podpisu Microsoftu ani Apple (kosztuje kilkaset złotych rocznie), więc system jej „nie zna”. Dlatego trzeba raz kliknąć <strong>Więcej informacji → Uruchom mimo to</strong> (Windows) albo <strong>Otwórz mimo to</strong> w Ustawieniach systemowych (Mac). Kolejne wersje instalują się już same, z paska w aplikacji.</p>
+            <p>To ostrzeżenie o <strong>nieznanym wydawcy</strong>, a nie wykryty wirus. Melodia nie ma płatnego podpisu cyfrowego wydawcy (kosztuje kilkaset złotych rocznie), więc system jej „nie zna”. Dlatego trzeba raz kliknąć <strong>Więcej informacji → Uruchom mimo to</strong> (Windows) albo <strong>Otwórz mimo to</strong> w Ustawieniach systemowych (Mac). Kolejne wersje instalujesz już jednym kliknięciem, z paska w aplikacji.</p>
             <p>Pobieraj Melodię tylko z tej strony albo z <a href="https://github.com/mvvted/melodia-wydania/releases">listy wydań na GitHubie</a>.</p>
           </details>
           <details>
@@ -355,13 +394,13 @@
             <ul>
               <li><strong>Discord:</strong> gdy Discord jest włączony, znajomi widzą, czego słuchasz, i przyciski „Odtwórz w Melodii” oraz „Słuchaj razem”. Wyłączysz to w Ustawieniach → Discord.</li>
               <li><strong>Słuchaj razem:</strong> inne osoby z kontem mogą słuchać razem z Tobą tylko wtedy, gdy masz włączone „Pozwól słuchać ze mną razem” (Ustawienia).</li>
-              <li><strong>Właściciel Melodii</strong> widzi, kto ma ją teraz włączoną. Tytuł utworu widzi tylko przy włączonym „Pozwól słuchać ze mną razem”.</li>
-              <li>Konto to login i hasło, bez e-maila. Na serwerze jest Twój login, playlisty, polubione utwory i – jeśli ją wypełnisz – ankieta.</li>
+              <li><strong>Gdy jesteś zalogowany</strong>, inne włączone Melodie wiedzą, że jesteś online (login, system i wersja). Listę pokazuje tylko panel właściciela. Tytuł i miejsce w utworze są udostępniane tylko przy włączonym „Pozwól słuchać ze mną razem” – dzięki temu działa „Słuchaj razem”.</li>
+              <li>Konto to login i hasło, bez e-maila. Na serwerze są: Twój login, playlisty (także wspólne, do których należysz), polubione utwory, ustawienie zaproszeń do playlist i – jeśli ją wypełnisz – ankieta.</li>
             </ul>
           </details>
           <details>
             <summary>Jak dostać kod zaproszenia?</summary>
-            <p>Od osoby, która podesłała Ci Melodię. Każdy kod działa tylko raz. Słuchać możesz też bez konta – konto jest potrzebne do playlist, polubionych i słuchania razem.</p>
+            <p>Kody wydaje właściciel Melodii – poproś osobę, od której masz link. Każdy kod działa tylko raz. Słuchać możesz też bez konta – konto jest potrzebne do playlist, polubionych i słuchania razem.</p>
           </details>
           <details>
             <summary>Jak zaktualizować Melodię?</summary>
@@ -393,6 +432,12 @@
   </footer>
 
   <script>
+    // Telefon albo tablet? Melodia działa tylko na komputerze (iPad podaje się za Maca, stąd dotyk).
+    const ua = navigator.userAgent;
+    const platform = navigator.userAgentData?.platform || navigator.platform || ua;
+    const touchMac = /Mac/i.test(platform) && navigator.maxTouchPoints > 1;
+    const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || touchMac;
+
     // Link z Discorda: ?melodia=odtworz|razem&v=…&u=… -> otwieramy aplikację (melodia://…).
     (function () {
       const q = new URLSearchParams(location.search);
@@ -404,8 +449,13 @@
       const app = 'melodia://' + mode + '?v=' + v + (u ? '&u=' + u : '');
       const box = document.getElementById('listen');
       box.classList.add('on');
-      box.innerHTML = '<b>' + (mode === 'razem' ? 'Słuchaj razem w Melodii' : 'Odtwórz w Melodii') + '</b>' +
-        'Otwieramy Melodię… Jeśli nic się nie stało, <a id="listen-open" href="' + app + '">kliknij tutaj</a>. ' +
+      const title = '<b>' + (mode === 'razem' ? 'Słuchaj razem w Melodii' : 'Odtwórz w Melodii') + '</b>';
+      if (mobile) {
+        // Na telefonie nie ma czego otworzyć – bez przekierowania, które kończy się błędem.
+        box.innerHTML = title + 'Otwórz ten link na komputerze, na którym masz Melodię (Windows albo macOS). Nie masz jej jeszcze? Pobierzesz ją z tej strony na komputerze.';
+        return;
+      }
+      box.innerHTML = title + 'Otwieramy Melodię… Jeśli nic się nie stało, <a id="listen-open" href="' + app + '">kliknij tutaj</a>. ' +
         'Nie masz Melodii? Pobierz ją poniżej.';
       location.href = app;
     })();
@@ -415,21 +465,44 @@
       windows: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_x64-setup.exe', size: '27 MB', label: 'Pobierz dla Windows', short: 'Windows' },
       mac: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_universal.dmg', size: '60 MB', label: 'Pobierz dla Maca', short: 'macOS' },
     };
-    const isMac = /Mac/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent);
+    const isMac = /Mac/i.test(platform) && !touchMac && !/iPhone|iPad/.test(ua);
     const main = isMac ? 'mac' : 'windows';
     const other = isMac ? 'windows' : 'mac';
     const ready = (f) => f.url && !f.url.startsWith('{{');
+
+    // Na telefonie: zamiast pobierania pliku, którego nie da się tam uruchomić – podpowiedź i „wyślij sobie link”.
+    if (mobile) {
+      const note = document.getElementById('mobile-note');
+      note.hidden = false;
+      // Plików nie da się uruchomić na telefonie – zostaje wybór w menu „Pobierz” u góry.
+      document.getElementById('primary').hidden = true;
+      document.getElementById('others').hidden = true;
+      const share = document.getElementById('share-link');
+      share.addEventListener('click', async () => {
+        const url = location.origin + location.pathname;
+        try {
+          if (navigator.share) await navigator.share({ title: 'Melodia', url });
+          else { await navigator.clipboard.writeText(url); share.textContent = 'Skopiowano link ✓'; }
+        } catch { /* anulowane */ }
+      });
+    }
 
     const p = document.getElementById('primary');
     p.href = files[main].url;
     document.getElementById('primary-label').textContent = files[main].label;
     if (!ready(files[main])) p.setAttribute('aria-disabled', 'true');
     const meta = document.getElementById('primary-meta');
-    if (ready(files[main]) && files[main].size) meta.textContent += ' · ' + files[main].size;
+    if (ready(files[main]) && files[main].size && !mobile) meta.textContent += ' · ' + files[main].size;
 
-    // Pasek u góry: przycisk „Pobierz” prowadzi do pliku dla tego systemu, cień po przewinięciu.
-    const cta = document.querySelector('nav .cta');
-    if (ready(files[main])) cta.href = files[main].url; else cta.href = '#';
+    // Pasek u góry: „Pobierz” otwiera wybór systemu (Windows / macOS).
+    const toggle = document.getElementById('dl-toggle');
+    const list = document.getElementById('dl-list');
+    if (!ready(files.windows)) document.getElementById('dl-win').setAttribute('aria-disabled', 'true');
+    if (!ready(files.mac)) document.getElementById('dl-mac').setAttribute('aria-disabled', 'true');
+    const setOpen = (open) => { list.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', (e) => { e.stopPropagation(); setOpen(list.hidden); });
+    document.addEventListener('click', (e) => { if (!list.hidden && !list.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
     const bar = document.querySelector('header.top');
     const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
     addEventListener('scroll', onScroll, { passive: true });
