@@ -4,8 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Melodia – pobierz</title>
-  <meta name="description" content="Melodia – darmowy odtwarzacz muzyki bez reklam, ze wspólnymi playlistami. Pobierz na Windows i macOS." />
+  <meta name="description" content="Melodia – darmowy odtwarzacz muzyki bez reklam: teledysk i tekst na żywo, wspólne playlisty, słuchanie razem. Pobierz na Windows i macOS." />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <!-- Karta przy wklejeniu linku (Discord, Messenger, WhatsApp). Wersja w adresie obrazka odświeża kartę po wydaniu. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Melodia" />
+  <meta property="og:title" content="Melodia – darmowy odtwarzacz muzyki" />
+  <meta property="og:description" content="Bez reklam. Teledysk i tekst na żywo, wspólne playlisty, słuchanie razem przez Discorda. Windows i macOS." />
+  <meta property="og:url" content="https://mvvted.github.io/melodia-wydania/" />
+  <meta property="og:image" content="https://mvvted.github.io/melodia-wydania/img/karta.jpg?v=0.11.1" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Melodia: panel z teledyskiem i podświetlanym tekstem piosenki" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#8b6cff" />
   <style>
     :root {
       --bg: #0c0c10;
@@ -32,14 +44,19 @@
 
     /* tło: miękka poświata w kolorach logo */
     .glow {
-      position: absolute; inset: 0 0 auto 0; height: 720px; pointer-events: none; z-index: 0;
+      position: absolute; inset: 0 -12% auto -12%; height: 760px; pointer-events: none; z-index: 0;
       background:
         radial-gradient(600px 340px at 20% 10%, rgba(139,108,255,.28), transparent 70%),
         radial-gradient(520px 320px at 85% 20%, rgba(255,92,154,.20), transparent 70%);
     }
     header, main, footer { position: relative; z-index: 1; }
 
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+    header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: rgba(12,12,16,.6); border-bottom: 1px solid transparent; transition: border-color .2s, background .2s; }
+    header.top.scrolled { border-bottom-color: var(--border); background: rgba(12,12,16,.82); }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    nav .cta { text-decoration: none; font-weight: 650; font-size: 14px; color: #fff; padding: 8px 16px; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    nav .cta:hover { filter: brightness(1.08); }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; text-decoration: none; }
     .brand img { width: 34px; height: 34px; }
     nav .links { display: flex; gap: 22px; font-size: 15px; color: var(--muted); }
@@ -71,7 +88,8 @@
     .meta { color: var(--muted); font-size: 14px; }
     .others { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 
-    section { padding: 56px 0; }
+    section { padding: 88px 0; }
+    .kicker { display: block; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
     h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.8px; margin: 0 0 8px; text-align: center; }
     .sub { color: var(--muted); text-align: center; margin: 0 auto 32px; max-width: 560px; }
 
@@ -80,11 +98,17 @@
     .listen.on { display: block; }
     .listen b { display: block; font-size: 17px; margin-bottom: 4px; }
     .listen a { color: inherit; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)); border: 1px solid rgba(255,255,255,.07); border-radius: 18px; padding: 24px; }
     .card .ic {
-      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 21px;
-      background: linear-gradient(135deg, rgba(139,108,255,.22), rgba(255,92,154,.18)); margin-bottom: 12px;
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px;
+      color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 22px rgba(139,108,255,.35), inset 0 1px 0 rgba(255,255,255,.25);
     }
+    .card .ic svg { width: 22px; height: 22px; }
+    .features .card { transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    .features .card:hover { transform: translateY(-3px); border-color: rgba(139,108,255,.45); background: var(--surface-2); }
+    .os { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+    .os svg { width: 18px; height: 18px; }
     .card h3 { margin: 0 0 4px; font-size: 17px; }
     .card p { margin: 0; color: var(--muted); font-size: 15px; }
 
@@ -92,14 +116,96 @@
     .steps ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
     .steps li { margin: 6px 0; }
     .steps strong { color: var(--text); }
-    .steps .card h3 { display: flex; align-items: center; gap: 8px; }
+    .steps .card h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 
     .news { max-width: 720px; margin: 0 auto; }
     .news .card p { color: var(--text); white-space: pre-line; }
     .news .ver { display: inline-block; font-size: 13px; font-weight: 650; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); margin-bottom: 10px; }
 
+    /* galeria zrzutów */
+    .shots { display: grid; gap: 14px; }
+    .shots figure { margin: 0; }
+    .shots img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+    .shots figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 10px; }
+    .shots .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .shots .big img { box-shadow: 0 30px 80px rgba(139,108,255,.25); }
+
+    /* pytania i odpowiedzi */
+    .faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+    .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 0 20px; }
+    .faq summary { cursor: pointer; list-style: none; padding: 16px 0; font-weight: 650; font-size: 16px; display: flex; justify-content: space-between; gap: 12px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: '+'; color: var(--muted); font-size: 22px; line-height: 1; transition: transform .15s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p, .faq details ul { margin: 0 0 16px; color: var(--muted); }
+    .faq details ul { padding-left: 20px; }
+    .faq strong { color: var(--text); }
+    .legal { width: 100%; font-size: 13px; opacity: .8; }
+
     footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+
+    /* ===== animacje ===== */
+    /* wejście nagłówka strony */
+    .intro > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+    .intro > :nth-child(2) { animation-delay: .08s; }
+    .intro > :nth-child(3) { animation-delay: .16s; }
+    .intro > :nth-child(4) { animation-delay: .24s; }
+    .intro .logo { animation: rise .9s cubic-bezier(.2,.7,.2,1) both, float 6s ease-in-out 1s infinite; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px) scale(.98); filter: blur(6px); } }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(-3deg); } }
+
+    /* płynąca poświata w tle */
+    .glow { animation: drift 18s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate3d(-4%, 0, 0) scale(1); } to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+
+    /* gradient w tytule przelewa się */
+    h1 .grad { background-size: 200% auto; animation: shine 6s linear infinite; }
+    @keyframes shine { to { background-position: 200% center; } }
+
+    /* błysk na głównym przycisku */
+    .btn.primary { position: relative; overflow: hidden; }
+    .btn.primary::after {
+      content: ''; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      animation: sweep 4.5s ease-in-out 1.2s infinite;
+    }
+    @keyframes sweep { 0%, 60% { transform: translateX(-120%) skewX(-20deg); } 85%, 100% { transform: translateX(120%) skewX(-20deg); } }
+    .btn.primary { background-size: 160% auto; transition: transform .2s ease, box-shadow .2s ease, background-position .5s ease; }
+    .btn.primary:hover { background-position: right center; }
+    .btn:active { transform: scale(.97); }
+
+    /* elementy wjeżdżają przy przewijaniu */
+    [data-reveal], [data-stagger] > * { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    [data-reveal].in, [data-stagger] > .in { opacity: 1; transform: none; }
+
+    /* duży zrzut „kładzie się” płasko przy wjeździe, zrzuty reagują na kursor */
+    .shots .big { perspective: 1400px; }
+    .shots .big img { transform: rotateX(12deg) scale(.96); transition: transform 1.2s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+    .shots .big.in img { transform: none; }
+    .shots img { transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s; }
+    .shots .pair img:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 30px 70px rgba(139,108,255,.3); }
+
+    /* linki w menu z podkreśleniem, które się rozwija */
+    nav .links a { position: relative; transition: color .2s; }
+    nav .links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transition: transform .25s ease; }
+    nav .links a:hover::after { transform: scaleX(1); }
+
+    /* ikony funkcji lekko się kołyszą po najechaniu */
+    .features .card:hover .ic { animation: wiggle .5s ease; }
+    @keyframes wiggle { 30% { transform: rotate(-8deg) scale(1.08); } 60% { transform: rotate(6deg) scale(1.08); } }
+
+    /* odpowiedzi w pytaniach wysuwają się płynnie */
+    .faq details[open] > :not(summary) { animation: open .35s ease both; }
+    @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+    .faq details { transition: border-color .2s, background .2s; }
+    .faq details:hover, .faq details[open] { border-color: rgba(139,108,255,.4); }
+
+    /* kto woli bez ruchu (ustawienie systemu) – bez animacji */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      [data-reveal], [data-stagger] > *, .shots .big img { opacity: 1; transform: none; }
+    }
 
     @media (max-width: 560px) {
       nav .links { display: none; }
@@ -109,30 +215,47 @@
   </style>
 </head>
 <body>
+  <!-- Ikony: logo systemów i Discorda (wypełnione) oraz ikony funkcji (linie). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol>
+    <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <symbol id="i-music" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2.5"/><path d="m22 8-5 4 5 4z"/></g></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></g></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g></symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></g></symbol>
+    </g>
+  </svg>
   <div class="glow"></div>
 
-  <header class="wrap">
-    <nav>
+  <header class="top">
+    <nav class="wrap">
       <a class="brand" href="#"><img src="logo.svg" alt="" /> Melodia</a>
       <div class="links">
+        <a href="#zobacz">Zobacz</a>
         <a href="#funkcje">Funkcje</a>
         <a href="#instalacja">Instalacja</a>
+        <a href="#pytania">Pytania</a>
         <a href="#nowosci">Co nowego</a>
       </div>
+      <a class="cta" href="#">Pobierz</a>
     </nav>
   </header>
 
   <main>
     <!-- Przyciski „Odtwórz w Melodii” / „Słuchaj razem” ze statusu w Discordzie trafiają tutaj. -->
     <div id="listen" class="wrap listen" role="status"></div>
-    <div class="wrap hero">
+    <div class="wrap hero intro">
       <img class="logo" src="logo.svg" alt="Melodia" />
       <h1>Słuchaj muzyki <span class="grad">bez granic</span></h1>
       <p class="lead">Darmowy odtwarzacz muzyki bez reklam. Ogromny katalog utworów, playlisty tworzone razem ze znajomymi i słuchanie bez internetu.</p>
 
       <div class="download">
         <a id="primary" class="btn primary" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_x64-setup.exe">
-          <span id="primary-icon"></span>
           <span id="primary-label">Pobierz dla Windows</span>
         </a>
         <div class="meta" id="primary-meta">Wersja 0.11.1 · 12 grudnia 2026</div>
@@ -140,36 +263,64 @@
       </div>
     </div>
 
+    <section id="zobacz">
+      <div class="wrap">
+        <span class="kicker" data-reveal>Podgląd</span>
+        <h2 data-reveal>Zobacz, zanim zainstalujesz</h2>
+        <p class="sub" data-reveal>Prawdziwe ekrany Melodii.</p>
+        <div class="shots" data-stagger>
+          <figure class="big">
+            <img src="img/teraz-odtwarzane.webp" width="1440" height="900" loading="lazy" alt="Melodia: strona wykonawcy i panel „Teraz odtwarzane” z teledyskiem i podświetlanym tekstem" />
+            <figcaption>Teledysk grający razem z muzyką i tekst, który podświetla się linijka po linijce.</figcaption>
+          </figure>
+          <div class="pair">
+            <figure>
+              <img src="img/start.webp" width="1440" height="900" loading="lazy" alt="Melodia: strona Start z gotowymi playlistami i ostatnio słuchanymi" />
+              <figcaption>Start: gotowe playlisty według gatunków i ostatnio słuchane.</figcaption>
+            </figure>
+            <figure>
+              <img src="img/jasny-motyw.webp" width="1440" height="900" loading="lazy" alt="Melodia w jasnym motywie" />
+              <figcaption>Jasny albo ciemny – jak wolisz.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="funkcje">
       <div class="wrap">
-        <h2>Wszystko, czego potrzebujesz</h2>
-        <p class="sub">Melodia bierze muzykę z YouTube Music i podaje ją w wygodnym, szybkim odtwarzaczu.</p>
-        <div class="features">
-          <div class="card"><div class="ic">🎧</div><h3>Ogromny katalog</h3><p>Miliony utworów, albumów i wykonawców – szukasz i od razu słuchasz.</p></div>
-          <div class="card"><div class="ic">👥</div><h3>Wspólne playlisty</h3><p>Zaproś znajomego po loginie – gdy przyjmie zaproszenie, edytujecie playlistę razem, na żywo.</p></div>
-          <div class="card"><div class="ic">🎵</div><h3>Gotowe playlisty</h3><p>Gatunki od polskiego rapu po disco polo – kliknij i graj.</p></div>
-          <div class="card"><div class="ic">📥</div><h3>Bez internetu</h3><p>Słuchane utwory zapisują się na dysku i grają także offline.</p></div>
-          <div class="card"><div class="ic">🔁</div><h3>Przenoszenie playlist</h3><p>Zabierz swoje playlisty ze Spotify albo Apple Music.</p></div>
-          <div class="card"><div class="ic">💬</div><h3>Status w Discordzie</h3><p>Znajomi widzą, że słuchasz Melodii, i co właśnie gra.</p></div>
+        <span class="kicker" data-reveal>Funkcje</span>
+        <h2 data-reveal>Wszystko, czego potrzebujesz</h2>
+        <p class="sub" data-reveal>Melodia bierze muzykę z YouTube Music i podaje ją w wygodnym, szybkim odtwarzaczu.</p>
+        <div class="features" data-stagger>
+          <div class="card"><div class="ic"><svg><use href="#i-music"/></svg></div><h3>Ogromny katalog</h3><p>Miliony utworów, albumów i wykonawców – szukasz i od razu słuchasz. U wykonawcy rozwiniesz listę aż do wszystkich jego utworów.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-video"/></svg></div><h3>Teledysk i tekst na żywo</h3><p>Panel „Teraz odtwarzane”: teledysk zgrany z muzyką, podświetlana śpiewana linijka, autorzy i podobni wykonawcy.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-headphones"/></svg></div><h3>Słuchaj razem</h3><p>Znajomy klika przycisk pod Twoim statusem w Discordzie i gra to samo co Ty, w tym samym miejscu.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-discord"/></svg></div><h3>Status w Discordzie</h3><p>Co gra, z paskiem postępu, który staje przy pauzie. Wyłączysz to jednym kliknięciem.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-users"/></svg></div><h3>Wspólne playlisty</h3><p>Zaproś znajomego po loginie – gdy przyjmie zaproszenie, edytujecie playlistę razem, na żywo.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-grid"/></svg></div><h3>Gotowe playlisty</h3><p>Gatunki od polskiego rapu po disco polo – kliknij i graj. Ulubione gatunki wybierzesz przy pierwszym uruchomieniu.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-download"/></svg></div><h3>Bez internetu</h3><p>Słuchane utwory zapisują się na dysku i grają także offline.</p></div>
+          <div class="card"><div class="ic"><svg><use href="#i-transfer"/></svg></div><h3>Przenoszenie playlist</h3><p>Zabierz swoje playlisty ze Spotify albo Apple Music.</p></div>
         </div>
       </div>
     </section>
 
     <section id="instalacja">
       <div class="wrap">
-        <h2>Instalacja w minutę</h2>
-        <p class="sub">Konto zakładasz kodem zaproszenia od właściciela Melodii. Słuchać możesz też bez konta.</p>
-        <div class="steps">
+        <span class="kicker" data-reveal>Instalacja</span>
+        <h2 data-reveal>Instalacja w minutę</h2>
+        <p class="sub" data-reveal>Konto zakładasz kodem zaproszenia od właściciela Melodii. Słuchać możesz też bez konta.</p>
+        <div class="steps" data-stagger>
           <div class="card">
-            <h3>🪟 Windows 10 i 11</h3>
+            <h3><span class="os"><svg><use href="#i-windows"/></svg></span>Windows 10 i 11</h3>
             <ol>
               <li>Pobierz instalator i uruchom go.</li>
-              <li>Jeśli pojawi się „System Windows ochronił komputer”, kliknij <strong>Więcej informacji → Uruchom mimo to</strong>.</li>
+              <li>Jeśli pojawi się „System Windows ochronił komputer”, kliknij <strong>Więcej informacji → Uruchom mimo to</strong>. <a href="#pytania">Dlaczego?</a></li>
               <li>Gotowe – Melodia sama się aktualizuje.</li>
             </ol>
           </div>
           <div class="card">
-            <h3>🍎 macOS 11 lub nowszy</h3>
+            <h3><span class="os"><svg><use href="#i-apple"/></svg></span>macOS 11 lub nowszy</h3>
             <ol>
               <li>Pobierz plik <strong>.dmg</strong> i przeciągnij Melodię do <strong>Programów</strong>.</li>
               <li>Przy pierwszym uruchomieniu wejdź w <strong>Ustawienia systemowe → Prywatność i ochrona</strong> i kliknij <strong>Otwórz mimo to</strong>.</li>
@@ -180,10 +331,51 @@
       </div>
     </section>
 
+    <section id="pytania">
+      <div class="wrap">
+        <span class="kicker" data-reveal>Pytania</span>
+        <h2 data-reveal>Pytania i odpowiedzi</h2>
+        <p class="sub" data-reveal>Najczęstsze pytania przed pobraniem.</p>
+        <div class="faq" data-stagger>
+          <details>
+            <summary>Dlaczego Windows albo Mac ostrzega przed instalacją?</summary>
+            <p>To ostrzeżenie o <strong>nieznanym wydawcy</strong>, a nie wykryty wirus. Melodia nie ma płatnego podpisu Microsoftu ani Apple (kosztuje kilkaset złotych rocznie), więc system jej „nie zna”. Dlatego trzeba raz kliknąć <strong>Więcej informacji → Uruchom mimo to</strong> (Windows) albo <strong>Otwórz mimo to</strong> w Ustawieniach systemowych (Mac). Kolejne wersje instalują się już same, z paska w aplikacji.</p>
+            <p>Pobieraj Melodię tylko z tej strony albo z <a href="https://github.com/mvvted/melodia-wydania/releases">listy wydań na GitHubie</a>.</p>
+          </details>
+          <details>
+            <summary>Czy Melodia jest darmowa?</summary>
+            <p>Tak. Bez reklam, bez subskrypcji i bez limitów.</p>
+          </details>
+          <details>
+            <summary>Skąd jest muzyka?</summary>
+            <p>Z <strong>YouTube Music</strong> – Melodia wyszukuje i odtwarza utwory dostępne tam publicznie. Przesłuchane utwory zapisują się na Twoim dysku, żeby następnym razem grały od razu i bez internetu.</p>
+          </details>
+          <details>
+            <summary>Co widzą inni?</summary>
+            <ul>
+              <li><strong>Discord:</strong> gdy Discord jest włączony, znajomi widzą, czego słuchasz, i przyciski „Odtwórz w Melodii” oraz „Słuchaj razem”. Wyłączysz to w Ustawieniach → Discord.</li>
+              <li><strong>Słuchaj razem:</strong> inne osoby z kontem mogą słuchać razem z Tobą tylko wtedy, gdy masz włączone „Pozwól słuchać ze mną razem” (Ustawienia).</li>
+              <li><strong>Właściciel Melodii</strong> widzi, kto ma ją teraz włączoną. Tytuł utworu widzi tylko przy włączonym „Pozwól słuchać ze mną razem”.</li>
+              <li>Konto to login i hasło, bez e-maila. Na serwerze jest Twój login, playlisty, polubione utwory i – jeśli ją wypełnisz – ankieta.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Jak dostać kod zaproszenia?</summary>
+            <p>Od osoby, która podesłała Ci Melodię. Każdy kod działa tylko raz. Słuchać możesz też bez konta – konto jest potrzebne do playlist, polubionych i słuchania razem.</p>
+          </details>
+          <details>
+            <summary>Jak zaktualizować Melodię?</summary>
+            <p>Po uruchomieniu Melodii pojawi się pasek <strong>„Jest nowa wersja”</strong> – kliknij <strong>Zainstaluj teraz</strong>. Twoje playlisty i ustawienia zostają.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section id="nowosci">
-      <div class="wrap news">
-        <h2>Co nowego</h2>
-        <p class="sub">Ostatnia wersja Melodii.</p>
+      <div class="wrap news" data-reveal>
+        <span class="kicker" data-reveal>Nowości</span>
+        <h2 data-reveal>Co nowego</h2>
+        <p class="sub" data-reveal>Ostatnia wersja Melodii.</p>
         <div class="card">
           <span class="ver">Wersja 0.11.1 · 12 grudnia 2026</span>
           <p>Podświetlany tekst piosenki: śpiewana linijka świeci i sama się przewija, kliknięcie linijki przeskakuje w to miejsce; autorzy treści jako osoby z rolami (wykonawca, tekst i muzyka, produkcja).</p>
@@ -196,6 +388,7 @@
     <div class="wrap">
       <span>Melodia 0.11.1</span>
       <a href="https://github.com/mvvted/melodia-wydania/releases">Wszystkie wersje</a>
+      <span class="legal">Melodia to niezależny, niekomercyjny projekt. Nie jest związana z Google ani YouTube. YouTube Music jest znakiem towarowym Google LLC.</span>
     </div>
   </footer>
 
@@ -222,10 +415,6 @@
       windows: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_x64-setup.exe', size: '27 MB', label: 'Pobierz dla Windows', short: 'Windows' },
       mac: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.11.1/Melodia_0.11.1_universal.dmg', size: '60 MB', label: 'Pobierz dla Maca', short: 'macOS' },
     };
-    const icons = {
-      windows: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10 4.5v7H3zM11 4.4 21 3v8.5H11zM3 12.5h7v7l-7-1zM11 12.5h10V21l-10-1.4z"/></svg>',
-      mac: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.9-.8-3.1-.8C6.8 7.2 5.3 8.1 4.5 9.6c-1.7 2.9-.4 7.2 1.2 9.5.8 1.1 1.7 2.4 2.9 2.4s1.6-.8 3-.8 1.8.8 3.1.8 2-1.1 2.8-2.3c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.4-.9-2.4-4zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>',
-    };
     const isMac = /Mac/i.test(navigator.userAgentData?.platform || navigator.platform || navigator.userAgent) && !/iPhone|iPad/.test(navigator.userAgent);
     const main = isMac ? 'mac' : 'windows';
     const other = isMac ? 'windows' : 'mac';
@@ -234,15 +423,31 @@
     const p = document.getElementById('primary');
     p.href = files[main].url;
     document.getElementById('primary-label').textContent = files[main].label;
-    document.getElementById('primary-icon').innerHTML = icons[main];
     if (!ready(files[main])) p.setAttribute('aria-disabled', 'true');
     const meta = document.getElementById('primary-meta');
     if (ready(files[main]) && files[main].size) meta.textContent += ' · ' + files[main].size;
 
+    // Pasek u góry: przycisk „Pobierz” prowadzi do pliku dla tego systemu, cień po przewinięciu.
+    const cta = document.querySelector('nav .cta');
+    if (ready(files[main])) cta.href = files[main].url; else cta.href = '#';
+    const bar = document.querySelector('header.top');
+    const onScroll = () => bar.classList.toggle('scrolled', scrollY > 8);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Wjazd elementów przy przewijaniu (kolejne karty z małym opóźnieniem).
+    document.querySelectorAll('[data-stagger]').forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--d', i * 0.07 + 's')));
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    document.querySelectorAll('[data-reveal], [data-stagger] > *').forEach((el) => io.observe(el));
+
     const o = files[other];
     const a = document.createElement('a');
     a.className = 'btn secondary';
-    a.innerHTML = icons[other] + '<span>' + (ready(o) ? o.label : o.short + ' – wkrótce') + (ready(o) && o.size ? ' <small>' + o.size + '</small>' : '') + '</span>';
+    a.innerHTML = '<span>' + (ready(o) ? o.label : o.short + ' – wkrótce') + (ready(o) && o.size ? ' <small>' + o.size + '</small>' : '') + '</span>';
     if (ready(o)) a.href = o.url; else a.setAttribute('aria-disabled', 'true');
     document.getElementById('others').appendChild(a);
   </script>
