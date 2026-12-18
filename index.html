@@ -14,7 +14,7 @@
   <meta property="og:title" content="Melodia – darmowy odtwarzacz muzyki" />
   <meta property="og:description" content="Bez reklam. Teledysk i tekst na żywo, wspólne playlisty, słuchanie razem przez Discorda. Windows i macOS." />
   <meta property="og:url" content="https://mvvted.github.io/melodia-wydania/" />
-  <meta property="og:image" content="https://mvvted.github.io/melodia-wydania/img/karta.jpg?v=0.15.0" />
+  <meta property="og:image" content="https://mvvted.github.io/melodia-wydania/img/karta.jpg?v=0.15.1" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Melodia: panel z teledyskiem i podświetlanym tekstem piosenki" />
@@ -272,8 +272,8 @@
           Pobierz <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="dl-list" id="dl-list" role="menu" hidden>
-          <a role="menuitem" id="dl-win" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.15.0/Melodia_0.15.0_x64-setup.exe"><svg><use href="#i-desktop"/></svg><span><b>Windows</b><small>10 i 11 · 27 MB</small></span></a>
-          <a role="menuitem" id="dl-mac" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.15.0/Melodia_0.15.0_universal.dmg"><svg><use href="#i-laptop"/></svg><span><b>macOS</b><small>11 lub nowszy · 62 MB</small></span></a>
+          <a role="menuitem" id="dl-win" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.15.1/Melodia_0.15.1_x64-setup.exe"><svg><use href="#i-desktop"/></svg><span><b>Windows</b><small>10 i 11 · 27 MB</small></span></a>
+          <a role="menuitem" id="dl-mac" href=""><svg><use href="#i-laptop"/></svg><span><b>macOS</b><small>11 lub nowszy · </small></span></a>
         </div>
       </div>
     </nav>
@@ -288,7 +288,7 @@
       <p class="lead">Darmowy odtwarzacz muzyki bez reklam. Ogromny katalog utworów, playlisty tworzone razem ze znajomymi i słuchanie bez internetu.</p>
 
       <div class="download">
-        <a id="primary" class="btn primary" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.15.0/Melodia_0.15.0_x64-setup.exe">
+        <a id="primary" class="btn primary" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.15.1/Melodia_0.15.1_x64-setup.exe">
           <span id="primary-label">Pobierz dla Windows</span>
         </a>
         <div class="mobile-note" id="mobile-note" hidden>
@@ -296,7 +296,7 @@
           Otwórz tę stronę na komputerze i pobierz ją stamtąd.
           <button type="button" class="btn secondary" id="share-link">Wyślij sobie link</button>
         </div>
-        <div class="meta" id="primary-meta">Wersja 0.15.0 · 18 grudnia 2026</div>
+        <div class="meta" id="primary-meta">Wersja 0.15.1 · 18 grudnia 2026</div>
         <div class="others" id="others"></div>
       </div>
     </div>
@@ -419,8 +419,8 @@
         <h2 data-reveal>Co nowego</h2>
         <p class="sub" data-reveal>Ostatnia wersja Melodii.</p>
         <div class="card">
-          <span class="ver">Wersja 0.15.0 · 18 grudnia 2026</span>
-          <p>Radio (prawy przycisk → „Włącz radio z tego utworu”, a po końcu playlisty gra dalej podobne utwory) i wyłącznik czasowy (księżyc w pasku odtwarzacza). Poprawki: podpis pola w instalatorze, panel „Teraz odtwarzane” w wąskim oknie.</p>
+          <span class="ver">Wersja 0.15.1 · 18 grudnia 2026</span>
+          <p>Poprawki: po wyłączniku „po tym utworze” ▶ gra następny utwór; „Dodaj do kolejki” po „Poprzedni” gra zaraz po bieżącym; zakładka „Profile” bez logowania prosi o zalogowanie; bez pustego nagłówka „Utwory”.</p>
         </div>
       </div>
     </section>
@@ -428,7 +428,7 @@
 
   <footer>
     <div class="wrap">
-      <span>Melodia 0.15.0</span>
+      <span>Melodia 0.15.1</span>
       <a href="https://github.com/mvvted/melodia-wydania/releases">Wszystkie wersje</a>
       <span class="legal">Melodia to niezależny, niekomercyjny projekt. Nie jest związana z Google ani YouTube. YouTube Music jest znakiem towarowym Google LLC.</span>
     </div>
@@ -465,8 +465,8 @@
 
     // Pliki do pobrania (wstawiane przy każdym wydaniu przez scripts/publish-site.mjs).
     const files = {
-      windows: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.15.0/Melodia_0.15.0_x64-setup.exe', size: '27 MB', label: 'Pobierz dla Windows', short: 'Windows' },
-      mac: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.15.0/Melodia_0.15.0_universal.dmg', size: '62 MB', label: 'Pobierz dla Maca', short: 'macOS' },
+      windows: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.15.1/Melodia_0.15.1_x64-setup.exe', size: '27 MB', label: 'Pobierz dla Windows', short: 'Windows' },
+      mac: { url: '', size: '', label: 'Pobierz dla Maca', short: 'macOS' },
     };
     const isMac = /Mac/i.test(platform) && !touchMac && !/iPhone|iPad/.test(ua);
     const main = isMac ? 'mac' : 'windows';
