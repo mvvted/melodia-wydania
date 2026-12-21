@@ -273,7 +273,7 @@
         </button>
         <div class="dl-list" id="dl-list" role="menu" hidden>
           <a role="menuitem" id="dl-win" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.16.2/Melodia_0.16.2_x64-setup.exe"><svg><use href="#i-desktop"/></svg><span><b>Windows</b><small>10 i 11 · 27 MB</small></span></a>
-          <a role="menuitem" id="dl-mac" href=""><svg><use href="#i-laptop"/></svg><span><b>macOS</b><small>11 lub nowszy · </small></span></a>
+          <a role="menuitem" id="dl-mac" href="https://github.com/mvvted/melodia-wydania/releases/download/v0.16.2/Melodia_0.16.2_universal.dmg"><svg><use href="#i-laptop"/></svg><span><b>macOS</b><small>11 lub nowszy · 62 MB</small></span></a>
         </div>
       </div>
     </nav>
@@ -467,7 +467,7 @@
     // Pliki do pobrania (wstawiane przy każdym wydaniu przez scripts/publish-site.mjs).
     const files = {
       windows: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.16.2/Melodia_0.16.2_x64-setup.exe', size: '27 MB', label: 'Pobierz dla Windows', short: 'Windows' },
-      mac: { url: '', size: '', label: 'Pobierz dla Maca', short: 'macOS' },
+      mac: { url: 'https://github.com/mvvted/melodia-wydania/releases/download/v0.16.2/Melodia_0.16.2_universal.dmg', size: '62 MB', label: 'Pobierz dla Maca', short: 'macOS' },
     };
     const isMac = /Mac/i.test(platform) && !touchMac && !/iPhone|iPad/.test(ua);
     const main = isMac ? 'mac' : 'windows';
